@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chomini Emmanuel Ikechukwu</title>
+
+    <!-- Style -->
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        
+        .cont{
+            display: flex;
+            flex-direction: column;
+            margin-top: 2rem;
+            width: 100%;
+            align-items: center;
+        }
+
+        .container{
+            margin-top: 15px ;
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+            width: 66%;
+            align-items: center;
+           
+        }
+
+      
+        .myself{
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            align-items: center;
+             border-radius: 1rem;
+            box-shadow: 1px 10px 16px rgba(0, 0, 0, 0.32);
+            background-color: beige;
+            gap: 12px;
+            padding: 1rem 0;
+        }
+        .details{
+            display: flex;
+            flex-direction: column;
+            
+            width: 100%;
+            padding: 0 6rem;
+            gap: 8px;
+        }
+        .sect-title{
+            font-size: 30px;
+            font-family: sans-serif;
+            font-weight: 500;
+        }
+        .details p{
+            font-size: 18px;
+        }
+        span{
+            font-weight: bold;
+        }
+
+
+        .course{
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            align-items: center;
+             border-radius: 1rem;
+            box-shadow: 1px 10px 16px rgba(0, 0, 0, 0.32);
+            background-color: rgb(179, 212, 226);
+            gap: 12px;
+            padding: 1rem 0;
+        }
+
+        .about-text{
+            text-align: center;
+        }
+
+        .contact{
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            align-items: center;
+             border-radius: 1rem;
+            box-shadow: 1px 10px 16px rgba(0, 0, 0, 0.32);
+            background-color: rgb(226, 179, 179);
+            gap: 12px;
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+        }
+        #send-btn{
+            padding: 8px;
+            border: none;
+            border-radius: 8px;
+            transition: all 0.2s ease-in-out;
+        }
+        #send-btn:hover{
+            transform: scale(105%);
+        }
+        .bout{
+            display: flex;
+            flex-direction: row;
+            /* width: 100%; */
+            gap: 15px;
+            align-items: center;
+            /* justify-content: space-around; */
+        }
+        section{
+            transition: all 0.8s ease-in-out;
+        }
+        section:hover{
+            transform: scale(105%);
+        }
+
+    </style>
+</head>
+<body>
+    <div class="cont">
+         <h1 id="heading">Emmanuel's Static Web Application</h1>
+        <div class="container">
+           
+            <!--  Section About Myself -->
+            <section class="myself">
+                <div class="bout">
+                    <p class="sect-title">About The Developer</p>
+                    <img src="/images/code-solid-full.svg" alt="" height="50px"> 
+                </div>
+                
+                <div class="details">
+                    <p class="name"><span>Name: </span>Chomini Emmanuel Ikechukwu</p>
+                    <p class="faculty"><span>Faculty: </span>Faculty of Computing</p>
+                    <p class="Department"> <span>Department: </span>Computer Science</p>
+                    <p class="Matric"> <span>Matriculation Number: </span>UJ/CP/2025/0322</p>
+                    <p class="level"> <span>Level: </span>200</p>
+                </div>
+                
+                
+            </section>
+
+                <!-- Course Description Section -->
+
+            <section class="course">
+                <div class="bout">
+                    <p class="sect-title">About Webpage</p>
+                    <img src="/images/newspaper-solid-full.svg" alt="" height="50px"> 
+
+                </div>
+                <div class="details">
+                    <p class="about-text">This webpage was created as part of the requirements for <span>INS 205 – Web Application and Design.</span> It demonstrates the use of HTML5 semantic elements, CSS styling, and basic web development techniques. The page serves as a personal profile and showcases the foundational skills learned in designing and structuring web pages.</p>
+                    
+                    
+                </div>
+                
+                
+            </section>
+
+
+
+            <!-- Contact Section -->
+            <section class="contact"  id="contact">
+                <div class="bout">
+                    <p class="sect-title">Contact Us</p>
+                    <img src="/images/phone-solid-full.svg" alt="" height="44px"> 
+                </div>
+                
+                <p>If you want to reach me, click the button below to send an email.</p>
+
+                <a href="mailto:2025cp0322@unijos.edu.ng">
+                    <button id="send-btn">Send Email</button>
+                </a>
+            </section>
+        
+        </div>
+    </div>
+    
+    
+
+
+
+
+
+
+
+
+
+<!-- javascript -->
+
+    <script>
+        /* -------------------------------------------------------
+           Matric-number → button colour
+           Replace the matric value below with your own number.
+           ------------------------------------------------------- */
+        const matric = "UJ/2025/CP/0322"; // <-- CHANGE THIS TO YOUR MAT. NO.
+
+	/* CHANGE NOTHING BEYOND THIS POINT - CHANGE NOTHING BEYOND THIS POINT */ 
+
+        function hashString(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+            }
+            return hash;
+        }
+
+        // Normalise input
+        const normalised = matric.trim().toUpperCase();
+
+        // Map the hash to a hue value between 0 and 359 degrees
+        const hue = hashString(normalised) % 360;
+
+        // Build an HSL colour: fixed saturation & lightness, varying hue
+        const buttonColour = `hsl(${hue}, 65%, 45%)`;
+
+        // Apply the colour to the Send Email button
+        document.getElementById("send-btn").style.background = buttonColour;
+</script>
+</body>
+</html>
